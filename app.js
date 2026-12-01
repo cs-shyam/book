@@ -41,13 +41,13 @@ const store = MongoStore.create({
     },
     touchAfter: 24 * 3600,
 });
-store.on("error", ()=>{
+store.on("error", (err)=>{
     console.log("ERROR in MONGO SESSION STORE", err);
 });
 
 app.use(session({
     store: store,
-    secret: "bookmiljayegi.com",
+    secret: process.env.SECRET,
     resave: false,
     saveUninitialized: true,
     cookie: {
@@ -194,10 +194,9 @@ app.all("/{*splat}", (req, res, next) => {
 });
 
 app.use((err, req, res, next) => {
-    res.send(err.message);
-});
-
-app.use((err, req, res, next) => {
+    if (res.headersSent) {
+        return next(err);
+    }
     let { status = 500, message = "Error Caught" } = err;
     res.status(status).send(message);
 });
