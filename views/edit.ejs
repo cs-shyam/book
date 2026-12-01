@@ -1,0 +1,48 @@
+<% layout("/layouts/boilerplate") %>
+
+    <div class="edit-box">
+        <h2>Editing Book Information: <b>
+                <%=book.title%>
+            </b>
+        </h2>
+        <form method="POST" action="/books/<%=book.id%>?_method=PATCH" class="edit-con col-8 offset-2" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input value="<%=book.title%>" name="title" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label for="author" class="form-label">Author</label>
+                <input value="<%=book.author%>" name="author" class="form-control">
+            </div>
+            <div>
+
+            </div>
+            <div class="mb-3">
+                <label for="image" class="form-label">Image Link</label>
+                <input name="image" class="form-control" type="file">
+            </div>
+            <div class="mb-3">
+                <label for="price" class="form-label">Price</label>
+                <input value="<%=book.price%>" name="price" type="number" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">About this Book</label>
+                <input value="<%=book.description%>" name="description" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label for="readerR" class="form-label">Reader's Review</label>
+                <input value="<%=book.readerR%>" name="readerR" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label for="genere" class="form-label">Hastags</label>
+                <input value="<%=book.genere%>" name="genere" class="form-control">
+            </div>
+            <div class="mb-3">
+                <lebel for="location" class="form-label">Location</lebel>
+                <input value="<%=book.location%>" name="location" class="form-control">
+            </div>
+            <div class="edit-btn-2">
+                <button class="btn btn-primary">Submit</button>
+            </div>
+        </form>
+    </div>

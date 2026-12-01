@@ -1,0 +1,314 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-img {
+    height: 21rem;
+    width: 15rem;
+}
+
+.upper-box {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 2rem;
+    margin-top: -2rem;
+}
+
+.box {
+    padding: 2rem;
+}
+
+.list-form {
+    display: flex;
+}
+
+.list-details {
+    margin-left: 1rem;
+}
+
+.list-box {
+    padding-top: 1rem;
+    padding-left: 4rem;
+    padding-bottom: 2rem;
+}
+
+.new-upr {
+    display: flex;
+}
+
+.new-upr input {
+    width: 40% !important;
+}
+
+.img-para {
+    font-size: 2rem;
+    color: lightgrey;
+    padding-top: 6rem;
+}
+
+.new-icon {
+    color: lightgrey;
+}
+
+.list-img {
+    border: 1px solid black;
+    border-radius: 5px;
+    height: 25rem;
+    width: 20rem;
+    padding-top: 1rem;
+}
+
+.mid-list-img {
+    padding-left: 3rem;
+}
+
+.upr-list-img {
+    padding-top: 1rem;
+}
+
+.list-form input {
+    width: 35rem !important;
+}
+
+.mid-form {
+    padding-left: 4rem;
+}
+
+.mid-list-img {
+    margin-left: 17%;
+}
+
+.form-control {
+    width: 100%;
+}
+
+.img-btn {
+    margin-left: 6rem;
+}
+
+.book-list {
+    text-decoration: none;
+    color: black;
+}
+
+.main-view-box {
+    display: flex;
+    padding-top: 1rem;
+    padding-left: 9rem;
+}
+
+/* .view-box{
+    height:10rem;
+} */
+.content-box {
+    padding-left: 4rem;
+}
+
+.min-con-box {
+    display: flex;
+}
+
+.view-loc {
+    padding-left: 12rem;
+}
+
+.view-btn {
+    display: flex;
+
+}
+
+.view-img {
+    height: 30rem;
+    width: 20rem;
+}
+
+.edit-box {
+    padding-top: 2rem;
+}
+
+.edit-con {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.edit-btn {
+    background-color: darkgray;
+}
+
+.edit-btn-2 {
+    padding-left: 21rem;
+}
+
+.new-box input {
+    max-width: 84%;
+}
+
+.new-two {
+    margin-left: -5px;
+}
+
+.cat-nav:hover {
+    color: white !important;
+    background-color: dodgerblue;
+    border-radius: 8px;
+}
+
+.up-cat-nav {
+    padding-left: 50rem !important;
+    color: white;
+}
+
+.f-info {
+    background-color: lightgrey;
+    height: 15rem;
+    text-align: center;
+}
+
+.f-info-brand {
+    padding-top: 1rem;
+}
+
+.f-info-socials i {
+    padding: 1.5rem 1rem 0rem 1rem;
+    width: auto;
+    font-size: 2rem;
+}
+
+.f-info-socials {
+    display: flex;
+    /* flex-direction: column-reverse; */
+}
+
+.list-btn:hover {
+    color: white !important;
+    background-color: dodgerblue !important;
+}
+
+.foot-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.foot-box-ly2 {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.foot-box a {
+    text-decoration: none;
+    color: white;
+}
+
+.foot-box-ly2 {
+    display: flex;
+}
+
+.foot-box-logo {
+    padding-left: 5rem;
+    padding-top: 1rem;
+    padding-right: 3.5rem;
+    font-size: 2rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-shadow: 2px 2px red;
+    color: white;
+}
+
+.logo {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: black !important;
+}
+
+.foot-mail {
+    padding-right: 5rem;
+    /* padding-top: rem; */
+}
+
+#filters {
+    display: flex;
+    flex-wrap: nowrap;
+    border: 1px solid black;
+    border-radius: 1rem;
+    overflow-x: auto;
+    gap: 0.25rem;
+    overflow: hidden;
+    padding: 0.5rem 0.5rem;
+    height: 4rem;
+}
+
+.filter {
+    margin-right: 2rem;
+    opacity: 0.7;
+    text-decoration: none;
+    color: black;
+    min-width: 100px;
+    flex: 0 0 auto;
+}
+
+.filter-arrow {
+    flex: 0 0 auto;
+    border: 1px solid white;
+    background-color: white;
+    border-radius: 20%;
+    width: 45px !important;
+    height: 45px;
+}
+
+.filter-scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    flex: 1;
+    scrollbar-width: none;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.filter-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.filter:hover {
+    opacity: 1;
+    cursor: pointer;
+}
+
+.filter p {
+    font-size: 0.9rem;
+}
+
+.nav-btn {
+    border: 1px solid black !important;
+    width: 9rem;
+    border-radius: 25px !important;
+}
+
+.nav-btn:hover{
+   background-color: #0C9EED !important;
+   color: white !important;
+   border: 1px solid white !important;
+}
+
+.navbar-nav input {
+    border-radius: 25px !important;
+}
+
+.search-inp{
+    padding: 0rem 3rem 0rem 3rem !important;
+}
+
+footer {
+    margin-top: auto;
+}
+
+#map {
+    height: 350px;
+    width: 100%;
+}

@@ -1,0 +1,31 @@
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link logo navbar-expand-lg" href="/books"><b>Bookmiljayegi</b></a>
+        <a class="nav-link" href="/books">Explore Books</a>
+      </div>
+      <div class="navbar-nav ms-auto">
+        <input class="form-control search-inp me-2" type="search" placeholder="Search for books" />
+        <button class="btn nav-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>&nbsp; Search</button>
+      </div>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link btn btn-primary list-btn" href="/books/new">List your Book</a>
+        <%if(!currUser){%>
+          <a class="nav-link" href="/signup"><b>Signup</b></a>
+          <a class="nav-link" href="/login"><b>Login</b></a>
+          <%}%>
+            <%if(currUser){%>
+              <a class="nav-link" href="/logout"><b>Logout</b></a>
+              <%}%>
+
+                <!-- <a class="nav-link up-cat-nav" href="/books"></a> -->
+                <!-- <a class="nav-link cat-nav" href="#"><i class="fa-solid fa-sliders"></i> Category</a> -->
+      </div>
+    </div>
+  </div>
+</nav>

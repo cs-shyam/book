@@ -1,0 +1,79 @@
+<% layout("/layouts/boilerplate") %>
+    <div class="main-view-box col-10 mb-3">
+        <div class="view-box">
+            <div>
+                <p><b>This book is posted by</b>
+                    <%=book.owner.username%>
+                </p>
+            </div>
+            <img src="<%=book.image.url%>" class="view-img" style="object-fit:cover">
+            <br>
+            <br>
+            <p class="text-center">
+                <%=book.genere%>
+            </p>
+        </div>
+        &nbsp; &nbsp;
+        <div class="content-box">
+            <p>
+            <h3>
+                <%=book.title%>
+            </h3> By <%=book.author%>
+                </p>
+                <hr>
+                <h2>About this Book</h2>
+                <%=book.description%>
+                    <br>
+                    <br>
+                    <h2>Reader's Review</h2>
+                    <%=book.readerR%>
+                        <br>
+                        <br>
+                        <div class="min-con-box">
+                            <div>
+                                <h2>Price</h2>
+                                &#8377 <%=book.price%>/-
+                            </div>
+                            <div class="view-loc">
+                                <h2>Location</h2>
+                                <%=book.location%>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="view-btn offset-2">
+                            &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                            <form method="get" action="/books/<%=book.id%>/edit">
+                                <button class="btn btn-secondary">Edit</button> &nbsp; &nbsp; &nbsp;
+                            </form>
+                            <form method="POST" action="/books/<%=book.id%>?_method=DELETE">
+                                <button class="btn btn-secondary">Delete</button> &nbsp; &nbsp; &nbsp; &nbsp;
+                                &nbsp;
+                                &nbsp;
+                            </form>
+                            <!-- <button class="btn btn-primary">Chat with Seller</button> -->
+                        </div>
+        </div>
+    </div>
+    <div class="col-8 mb-3 offset-2">
+        <hr>
+        <h3>Where you'll be</h3>
+
+        <div id="map"></div>
+    </div>
+    <script>
+        const mapToken = "<%= process.env.MAP_TOKEN %>";
+        const coordinates = JSON.parse('<%- JSON.stringify(book.geometry.coordinates) %>');
+        mapboxgl.accessToken = mapToken;
+        const map = new mapboxgl.Map({
+            container: 'map',
+            style: 'mapbox://styles/mapbox/standard',
+            center: coordinates,
+            zoom: 8
+        });
+
+        const bookLocation = "<%= book.location %>";
+        const marker1 = new mapboxgl.Marker({ color: "red" })
+            .setLngLat(coordinates)
+            .setPopup(new mapboxgl.Popup({offset: 25}).setHTML(`<h1> ${bookLocation} </h1><p>You'll be reach here</p>`))
+            .addTo(map);
+    </script>

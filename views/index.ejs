@@ -1,0 +1,90 @@
+<% layout("/layouts/boilerplate")%>
+
+    <body>
+        <div id="filters" class="text-center mt-3">
+            <button type="button" class="filter-arrow" id="filterLeft" aria-label="Scroll left">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <div class="filter-scroll" id="filterScroll">
+                <a href="/books?genere=programming" class="filter">
+                    <div><i class="fa-solid fa-code"></i></div>
+                    <p>Programming</p>
+                </a>
+                <a href="/books?genere=story" class="filter">
+                    <div><i class="fa-brands fa-storybook"></i></div>
+                    <p>Story</p>
+                </a>
+                <a href="/books?genere=#finance" class="filter">
+                    <div><i class="fa-solid fa-sack-dollar"></i></div>
+                    <p>Finance</p>
+                </a>
+                <a href="/books?genere=literature" class="filter">
+                    <div><i class="fa-solid fa-book"></i></div>
+                    <p>Literature</p>
+                </a>
+                <a href="/books?genere=selfhelp" class="filter">
+                    <div><i class="fa-solid fa-hand-holding-hand"></i></div>
+                    <p>Self-Help</p>
+                </a>
+                <a href="/books?genere=novel" class="filter">
+                    <div><i class="fa-solid fa-book-open"></i></div>
+                    <p>Novel</p>
+                </a>
+                <a href="/books?genere=childern" class="filter">
+                    <div><i class="fa-solid fa-shapes"></i></div>
+                    <p>For Childerns</p>
+                </a>
+                <a href="/books?genere=english" class="filter">
+                    <div>
+                        <i class="fa-solid fa-language"></i>
+                    </div>
+                    <p>English</p>
+                </a>
+                <a href="/books?genere=hindi" class="filter">
+                    <div><i class="fa-solid fa-a"></i></div>
+                    <p>Hindi</p>
+                </a>
+                <a href="/books?genere=business" class="filter">
+                    <div><i class="fa-solid fa-briefcase"></i></div>
+                    <p>Business</p>
+                </a>
+                <a href="/books?genere=religion" class="filter">
+                    <div><i class="fa-solid fa-person-praying"></i></div>
+                    <p>Devotional</p>
+                </a>
+            </div>
+            <button type="button" class="filter-arrow" id="filterRight" aria-label="Scroll right">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="upper-box row-cols-lg-3 row-cols-md-2 row-cols-sm-1 text-center">
+            <%for(let book of allBooks){%>
+                <a href="/books/<%=book.id%>" class="book-list">
+                    <div class="box">
+                        <img src="<%=book.image.url%>" class="main-img" style="object-fit: cover;">
+                        <br />
+                        <div class="in-box">
+                            <p>
+                                <b>
+                                    <%=book.title%>
+                                </b> by <%=book.author%>
+                            </p>
+                            Price: &#8377 <%=book.price%>/-
+                                <br />
+                                <%=book.location%>
+                        </div>
+                    </div>
+                </a>
+                <%}%>
+        </div>
+        <script>
+            const scroller = document.getElementById("filterScroll");
+
+            document.getElementById("filterLeft").addEventListener("click", () => {
+                scroller.scrollBy({ left: -300, behavior: "smooth" });
+            });
+            document.getElementById("filterRight").addEventListener("click", () => {
+                scroller.scrollBy({ left: 300, behavior: "smooth" });
+            });
+        </script>
+    </body>

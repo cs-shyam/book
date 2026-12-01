@@ -1,0 +1,53 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-4 mb-5">
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2">
+      <h3 class="mb-4">List a Book</h3>
+
+      <form method="post" action="/books" enctype="multipart/form-data">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Book Name</label>
+            <input placeholder="Name of Book" name="title" class="form-control" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Author Name</label>
+            <input placeholder="Author Name" name="author" class="form-control" />
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Description</label>
+            <input placeholder="Why should we read this" name="description" class="form-control" />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Image Link</label>
+            <input name="image" class="form-control" type="file" required/>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Reader's Review</label>
+            <input placeholder="Your personal thought/opinion" name="readerR" class="form-control" />
+          </div>
+
+          <div class="col-md-9">
+            <label class="form-label">Location</label>
+            <input placeholder="Area/ Locality, State" name="location" class="form-control" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Price</label>
+            <input placeholder="Price (INR)" name="price" class="form-control" />
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Hashtags</label>
+            <input placeholder="#Selfhelp #Hindi #English" name="genere" class="form-control" />
+          </div>
+
+          <div class="col-12 text-center">
+            <button class="btn btn-secondary">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
