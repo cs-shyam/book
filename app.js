@@ -46,6 +46,7 @@ store.on("error", ()=>{
 });
 
 app.use(session({
+    store: store,
     secret: "bookmiljayegi.com",
     resave: false,
     saveUninitialized: true,
