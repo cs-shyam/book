@@ -89,6 +89,10 @@ function wrapAsync(fn) {
     }
 };
 
+app.get("/", (req, res) => {
+    res.redirect("/books");
+});
+
 app.get("/books", wrapAsync(async (req, res) => {
     let { genere } = req.query;
     let filter = {};
